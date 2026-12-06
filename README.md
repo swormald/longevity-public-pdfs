@@ -5,6 +5,33 @@ copy distributed under the [Creative Commons Attribution 4.0 International
 license](https://creativecommons.org/licenses/by/4.0/). Original copyright and attribution notices are retained.
 Separately credited material may carry its own terms.
 
+## Publication shard
+
+[datapackage.json](datapackage.json) is a
+[Frictionless Data Package](https://specs.frictionlessdata.io/data-package/)
+manifest with resource paths and SHA-256 hashes.
+[publications.jsonl](publications.jsonl) uses [JSON Lines](https://jsonlines.org/)
+and has 1,191 publication records, including the five bundled PDFs. The
+[record schema](publication.schema.json) defines the fields for compatible shards.
+
+Each row uses a normalized DOI with a doi: prefix, or a PubMed ID with a pmid:
+prefix when the DOI is unavailable. The local catalog ID has meaning within
+this shard. Source entries identify PDF pointers and landing pages, where we
+found each link, and whether access requires an API key. Bundled assets record
+their relative paths, hashes, and individual licenses.
+
+[longevity-publications.bib](longevity-publications.bib) contains the other
+1,186 publications. In the BibTeX file, url is the publication record, pdfurl
+is the preferred external PDF pointer when identified, and pdfurls lists all known
+PDF pointers separated by a vertical bar. The PDF fields are custom. Use the
+JSONL for structured source data. External links and access requirements can
+change.
+
+To combine shards, import the JSONL from each repository at a pinned commit.
+Merge publications by normalized DOI and use PMID to match records where
+necessary. Preserve source provenance and deduplicate PDF bytes by SHA-256.
+Apply private-shard access controls to any combined index.
+
 ## Caloric restriction improves health and survival of rhesus monkeys
 
 Julie A. Mattison, Ricki J. Colman, T. Mark Beasley, David B. Allison, Joseph W. Kemnitz, George S. Roth, Donald K. Ingram, Richard Weindruch, Rafael de Cabo, Rozalyn M. Anderson.
